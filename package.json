@@ -22,8 +22,8 @@
     "wp-graphql-content-blocks.php"
   ],
   "devDependencies": {
-    "@wordpress/scripts": "^37.1.0",
-    "rimraf": "^6.1.4"
+    "@wordpress/scripts": "^37.3.0",
+    "rimraf": "^6.1.5"
   },
   "overrides": {
     "serialize-javascript": "^7.1.3",
