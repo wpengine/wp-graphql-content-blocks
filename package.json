@@ -30,7 +30,7 @@
     "uuid": "^11.1.1",
     "webpack-dev-server": "^5.2.4",
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "^9.0.7"
+      "minimatch": "^11.0.8"
     },
     "js-yaml": "^4.1.1",
     "markdownlint-cli": {
@@ -40,6 +40,10 @@
     "linkify-it": "^5.0.2",
     "smol-toml": "^1.9.0",
     "katex": "^0.18.2",
-    "postcss-selector-parser": "^7.1.6"
+    "postcss-selector-parser": "^7.1.6",
+    "minimatch@>=7.0.0 <11.0.8": "^11.0.8",
+    "websocket-driver@<0.8.0": "^0.8.1",
+    "css-what@<8.1.0": "^8.1.0",
+    "domutils@<4.1.0": "^4.1.2"
   }
 }
