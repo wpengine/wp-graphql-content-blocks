@@ -165,6 +165,7 @@ final class CorePostTermsTest extends PluginTestCase {
 			query TestPostTermsPost($id: ID!) {
 				post(id: $id, idType: DATABASE_ID) {
 					editorBlocks {
+						__typename
 						... on CorePostTerms {
 							terms {
 								nodes {
@@ -179,9 +180,15 @@ final class CorePostTermsTest extends PluginTestCase {
 		$actual = graphql( compact( 'query' ) + [ 'variables' => [ 'id' => $this->post_id ] ] );
 
 		$this->assertArrayNotHasKey( 'errors', $actual );
-		$this->assertSame(
-			[ 'Own Category' ],
-			array_column( $actual['data']['post']['editorBlocks'][0]['terms']['nodes'], 'name' )
+
+		$post_terms = array_values(
+			array_filter(
+				$actual['data']['post']['editorBlocks'],
+				static fn ( $block ) => 'CorePostTerms' === $block['__typename']
+			)
 		);
+
+		$this->assertCount( 1, $post_terms );
+		$this->assertSame( [ 'Other Category' ], array_column( $post_terms[0]['terms']['nodes'], 'name' ) );
 	}
 }
