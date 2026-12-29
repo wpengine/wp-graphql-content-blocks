@@ -29,3 +29,9 @@
 /sonar-project.properties
 /tests
 /includes/Updates
+
+# Local build and test output.
+.DS_Store
+/@wpengine
+/artifacts
+/.phpunit.result.cache
