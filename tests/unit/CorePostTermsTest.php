@@ -129,4 +129,66 @@ final class CorePostTermsTest extends PluginTestCase {
 
 
 	}
+
+	/**
+	 * Test that terms come from the post whose content is expanded by a post-content block.
+	 */
+	public function test_terms_come_from_expanded_post_content(): void {
+		$own_term_id   = $this->factory()->category->create( [ 'name' => 'Own Category' ] );
+		$other_term_id = $this->factory()->category->create( [ 'name' => 'Other Category' ] );
+
+		wp_update_post(
+			[
+				'ID'           => $this->post_id,
+				'post_content' => '<!-- wp:post-content /-->',
+			]
+		);
+		wp_set_post_categories( $this->post_id, [ $own_term_id ] );
+
+		$other_post_id = $this->factory()->post->create(
+			[
+				'post_category' => [ $other_term_id ],
+				'post_content'  => '<!-- wp:post-terms {"term":"category"} /-->',
+			]
+		);
+
+		add_filter(
+			'wpgraphql_content_blocks_resolver_content',
+			static function ( $content ) use ( $other_post_id ) {
+				$GLOBALS['post'] = get_post( $other_post_id );
+
+				return $content;
+			}
+		);
+
+		$query  = '
+			query TestPostTermsPost($id: ID!) {
+				post(id: $id, idType: DATABASE_ID) {
+					editorBlocks {
+						__typename
+						... on CorePostTerms {
+							terms {
+								nodes {
+									name
+								}
+							}
+						}
+					}
+				}
+			}
+		';
+		$actual = graphql( compact( 'query' ) + [ 'variables' => [ 'id' => $this->post_id ] ] );
+
+		$this->assertArrayNotHasKey( 'errors', $actual );
+
+		$post_terms = array_values(
+			array_filter(
+				$actual['data']['post']['editorBlocks'],
+				static fn ( $block ) => 'CorePostTerms' === $block['__typename']
+			)
+		);
+
+		$this->assertCount( 1, $post_terms );
+		$this->assertSame( [ 'Other Category' ], array_column( $post_terms[0]['terms']['nodes'], 'name' ) );
+	}
 }
