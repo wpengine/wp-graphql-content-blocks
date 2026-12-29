@@ -1,0 +1,37 @@
+# Files left out of the WordPress.org build.
+/.distignore
+/.docker
+/.env.dist
+/.env.testing.example
+/.git
+/.github
+/.gitignore
+/.nvmrc
+/.phpcs.xml.dist
+/.release-please-manifest.json
+/.wordpress-org
+/.wp-env.json
+/.wp-env.override.json
+/bin
+/blueprint.json
+/CHANGELOG.md
+/composer.lock
+/docker-compose.yml
+/node_modules
+/package-lock.json
+/package.json
+/phpstan
+/phpstan-baseline.neon
+/phpstan.neon.dist
+/phpunit.xml
+/README.md
+/release-please-config.json
+/sonar-project.properties
+/tests
+/includes/Updates
+
+# Local build and test output.
+.DS_Store
+/@wpengine
+/artifacts
+/.phpunit.result.cache
