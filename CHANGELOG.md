@@ -1,5 +1,18 @@
 # WPGraphQL Content Blocks
 
+## [4.8.10](https://github.com/wpengine/wp-graphql-content-blocks/compare/v4.8.9...v4.8.10) (2026-12-29)
+
+
+### Bug Fixes
+
+* read the block's own post for post terms and stop post content nesting itself ([#543](https://github.com/wpengine/wp-graphql-content-blocks/issues/543)) ([e5706a6](https://github.com/wpengine/wp-graphql-content-blocks/commit/e5706a6db097f527816b6ab238dcfe623190f6a0))
+* require WordPress 5.8 and mark the plugin tested up to 7.2 ([#563](https://github.com/wpengine/wp-graphql-content-blocks/issues/563)) ([5b04a94](https://github.com/wpengine/wp-graphql-content-blocks/commit/5b04a94e6c7e7e40293c486e4712821717dfbc23))
+
+
+### Dependencies
+
+* bump glob from 14.0.4 to 14.0.7 ([#550](https://github.com/wpengine/wp-graphql-content-blocks/issues/550)) ([de3cbe1](https://github.com/wpengine/wp-graphql-content-blocks/commit/de3cbe17114a19b4e8d15a7f958e075173d2d008))
+
 ## [4.8.9](https://github.com/wpengine/wp-graphql-content-blocks/compare/v4.8.8...v4.8.9) (2026-10-23)
 
 
