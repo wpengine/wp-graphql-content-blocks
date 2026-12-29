@@ -1,6 +1,6 @@
 === WPGraphQL Content Blocks ===
 Contributors: blakewpe, chriswiegman, joefusco, matthewguywright, TeresaGobble, thdespou, wpengine
-Tags: faustjs, faust, headless, decoupled, gutenberg
+Tags: graphql, headless, blocks, gutenberg, faustjs
 Requires at least: 5.7
 Tested up to: 7.1
 Stable tag: 4.8.9
@@ -9,20 +9,49 @@ License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Requires Plugins: wp-graphql
 
-Extends WPGraphQL to support querying (Gutenberg) Blocks as data.
+Query the blocks in your posts and pages as structured data through WPGraphQL.
 
 == Description ==
 
-Extends WPGraphQL to support querying (Gutenberg) Blocks as data.
+WPGraphQL Content Blocks adds an `editorBlocks` field to posts, pages and other content types in [WPGraphQL](https://wordpress.org/plugins/wp-graphql/). Instead of one block of rendered HTML, a headless frontend gets each block with its name, its attributes as typed GraphQL fields, and its rendered HTML, so it can render every block with its own component.
+
+* Core blocks and blocks registered by themes and plugins get GraphQL types generated from their `block.json` attributes, such as `CoreParagraph` and `CoreImage`.
+* `editorBlocks(flat: true)` returns nested blocks in one list, with `clientId` and `parentClientId` fields to rebuild the hierarchy.
+* Object attributes can be given typed fields through a filter, so their properties can be queried one by one.
+
+The plugin requires WPGraphQL. It works with any frontend that can send GraphQL queries, and it's used by [Faust.js](https://faustjs.org/).
+
+Example query:
+
+`{ posts { nodes { editorBlocks(flat: true) { __typename name clientId parentClientId ... on CoreParagraph { attributes { content } } } } } }`
+
+For guides and more examples, see the [documentation on GitHub](https://github.com/wpengine/wp-graphql-content-blocks).
 
 == Installation ==
 
-1. Search for the plugin in WordPress under "Plugins -> Add New".
-2. Click the “Install Now” button, followed by "Activate".
+1. Install and activate [WPGraphQL](https://wordpress.org/plugins/wp-graphql/).
+2. Install and activate this plugin from Plugins → Add New.
+3. Open the GraphiQL IDE under GraphQL in the admin menu and query `editorBlocks` on a post or page.
+
+There are no settings to configure.
 
 == Frequently Asked Questions ==
 
-== Screenshots ==
+= Which blocks are supported? =
+
+Every block registered on the site, including core blocks and blocks from themes and plugins. Each gets a GraphQL type named after the block, such as `CoreParagraph` for `core/paragraph`.
+
+= How do I query nested blocks such as columns? =
+
+Use `editorBlocks(flat: true)` to get every block, including inner blocks, in one list. Each block's `parentClientId` points to the `clientId` of the block that contains it.
+
+= Why are some of my block's attributes missing? =
+
+The plugin can only expose attributes that the block declares in its `block.json`. Attributes stored only in the block's markup and not declared there aren't available.
+
+= Where can I report a bug or ask for a feature? =
+
+Open an issue on [GitHub](https://github.com/wpengine/wp-graphql-content-blocks/issues).
 
 == Changelog ==
 
