@@ -16,14 +16,14 @@ Query the blocks in your posts and pages as structured data through WPGraphQL.
 WPGraphQL Content Blocks adds an `editorBlocks` field to posts, pages and other content types in [WPGraphQL](https://wordpress.org/plugins/wp-graphql/). Instead of one block of rendered HTML, a headless frontend gets each block with its name, its attributes as typed GraphQL fields, and its rendered HTML, so it can render every block with its own component.
 
 * Core blocks and blocks registered by themes and plugins get GraphQL types generated from their `block.json` attributes, such as `CoreParagraph` and `CoreImage`.
-* `editorBlocks(flat: true)` returns nested blocks in one list, with `clientId` and `parentClientId` fields to rebuild the hierarchy.
+* By default, `editorBlocks` returns nested blocks in one list, with `clientId` and `parentClientId` fields to rebuild the hierarchy. `editorBlocks(flat: false)` returns only top-level blocks, each with its `innerBlocks`.
 * Object attributes can be given typed fields through a filter, so their properties can be queried one by one.
 
 The plugin requires WPGraphQL. It works with any frontend that can send GraphQL queries, and it's used by [Faust.js](https://faustjs.org/).
 
 Example query:
 
-`{ posts { nodes { editorBlocks(flat: true) { __typename name clientId parentClientId ... on CoreParagraph { attributes { content } } } } } }`
+`{ posts { nodes { editorBlocks { __typename name clientId parentClientId ... on CoreParagraph { attributes { content } } } } } }`
 
 For guides and more examples, see the [documentation on GitHub](https://github.com/wpengine/wp-graphql-content-blocks).
 
@@ -39,11 +39,11 @@ There are no settings to configure.
 
 = Which blocks are supported? =
 
-Every block registered on the site, including core blocks and blocks from themes and plugins. Each gets a GraphQL type named after the block, such as `CoreParagraph` for `core/paragraph`.
+Every registered block, including core blocks and blocks from themes and plugins, that is allowed for the post type. Each gets a GraphQL type named after the block, such as `CoreParagraph` for `core/paragraph`.
 
 = How do I query nested blocks such as columns? =
 
-Use `editorBlocks(flat: true)` to get every block, including inner blocks, in one list. Each block's `parentClientId` points to the `clientId` of the block that contains it.
+By default, `editorBlocks` returns every block, including inner blocks, in one list. Each block's `parentClientId` points to the `clientId` of the block that contains it. To get a tree instead, use `editorBlocks(flat: false)` and read each block's `innerBlocks`.
 
 = Why are some of my block's attributes missing? =
 
