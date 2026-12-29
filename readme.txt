@@ -1,8 +1,8 @@
 === WPGraphQL Content Blocks ===
 Contributors: blakewpe, chriswiegman, joefusco, matthewguywright, TeresaGobble, thdespou, wpengine
 Tags: faustjs, faust, headless, decoupled, gutenberg
-Requires at least: 5.7
-Tested up to: 7.1
+Requires at least: 5.8
+Tested up to: 7.2
 Stable tag: 4.8.9
 Requires PHP: 7.4
 License: GPLv2 or later

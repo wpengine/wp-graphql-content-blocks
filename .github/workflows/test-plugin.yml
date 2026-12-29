@@ -24,6 +24,9 @@ jobs:
         include:
           # WordPress 7.x images aren't built for PHP 8.1, so these sit outside the grid.
           - php: '8.3'
+            wordpress: '7.2'
+            wp-nightly: false
+          - php: '8.3'
             wordpress: '7.1'
             wp-nightly: false
           - php: '8.3'
