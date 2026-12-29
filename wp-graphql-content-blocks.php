@@ -7,7 +7,7 @@
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: wp-graphql-content-blocks
- * Version: 4.8.9
+ * Version: 4.8.10
  * Requires PHP: 7.4
  * Requires at least: 5.8
  * Requires Plugins: wp-graphql
@@ -46,7 +46,7 @@ if ( ! function_exists( 'wpgraphql_content_blocks_constants' ) ) {
 		}
 
 		if ( ! defined( 'WPGRAPHQL_CONTENT_BLOCKS_VERSION' ) ) {
-			define( 'WPGRAPHQL_CONTENT_BLOCKS_VERSION', '4.8.9' );
+			define( 'WPGRAPHQL_CONTENT_BLOCKS_VERSION', '4.8.10' );
 		}
 
 		if ( ! defined( 'WPGRAPHQL_CONTENT_BLOCKS_PLUGIN_URL' ) ) {
