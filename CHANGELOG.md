@@ -1,5 +1,13 @@
 # WPGraphQL Content Blocks
 
+## [4.8.11](https://github.com/wpengine/wp-graphql-content-blocks/compare/v4.8.10...v4.8.11) (2026-12-31)
+
+
+### Dependencies
+
+* bump glob and lighthouse ([#573](https://github.com/wpengine/wp-graphql-content-blocks/issues/573)) ([28e457d](https://github.com/wpengine/wp-graphql-content-blocks/commit/28e457d4a45acee21c775f4439cf0ba5652ae39c))
+* bump ws ([#572](https://github.com/wpengine/wp-graphql-content-blocks/issues/572)) ([25ee28d](https://github.com/wpengine/wp-graphql-content-blocks/commit/25ee28deaa5fcfcdb14ac4bcb1ad942bdcb3b2c1))
+
 ## [4.8.10](https://github.com/wpengine/wp-graphql-content-blocks/compare/v4.8.9...v4.8.10) (2026-12-29)
 
 
